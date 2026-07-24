@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Nguyen Viet Anh • Senior Developer Portfolio</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Devicon for programming language icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+    <style>
+        :root {
+            --bg: #0f172a;
+            --bg-card: #1e293b;
+            --text: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --border: #334155;
+            --badge-bg: rgba(255,255,255,0.1);
+            --skill-bg: #1e293b;
+            --skill-border: #475569;
+            --achievement-bg: #1e293b;
+            --achievement-border: #38bdf8;
+            --section-shadow: 0 8px 24px rgba(0,0,0,0.3);
+            --contact-bg: #1e293b;
+            --hero-gradient: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            --lang-card-bg: #1e293b;
+        }
+
+        [data-theme="light"] {
+            --bg: #f8fafc;
+            --bg-card: #ffffff;
+            --text: #1e293b;
+            --text-secondary: #64748b;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --border: #e2e8f0;
+            --badge-bg: #e2e8f0;
+            --skill-bg: #ffffff;
+            --skill-border: #cbd5e1;
+            --achievement-bg: #f1f5f9;
+            --achievement-border: #2563eb;
+            --section-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            --contact-bg: #f1f5f9;
+            --hero-gradient: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            --lang-card-bg: #f1f5f9;
+        }
+
+        [data-theme="green"] {
+            --bg: #022c22;
+            --bg-card: #064e3b;
+            --text: #d1fae5;
+            --text-secondary: #6ee7b7;
+            --accent: #34d399;
+            --accent-hover: #10b981;
+            --border: #047857;
+            --badge-bg: rgba(255,255,255,0.1);
+            --skill-bg: #064e3b;
+            --skill-border: #059669;
+            --achievement-bg: #064e3b;
+            --achievement-border: #34d399;
+            --section-shadow: 0 8px 24px rgba(0,0,0,0.4);
+            --contact-bg: #064e3b;
+            --hero-gradient: linear-gradient(135deg, #047857 0%, #022c22 100%);
+            --lang-card-bg: #064e3b;
+        }
+
+        [data-theme="purple"] {
+            --bg: #1e1b4b;
+            --bg-card: #312e81;
+            --text: #e0e7ff;
+            --text-secondary: #a5b4fc;
+            --accent: #818cf8;
+            --accent-hover: #6366f1;
+            --border: #4338ca;
+            --badge-bg: rgba(255,255,255,0.1);
+            --skill-bg: #312e81;
+            --skill-border: #4f46e5;
+            --achievement-bg: #312e81;
+            --achievement-border: #818cf8;
+            --section-shadow: 0 8px 24px rgba(0,0,0,0.4);
+            --contact-bg: #312e81;
+            --hero-gradient: linear-gradient(135deg, #4f46e5 0%, #1e1b4b 100%);
+            --lang-card-bg: #312e81;
+        }
+
+        [data-theme="orange"] {
+            --bg: #431407;
+            --bg-card: #7c2d12;
+            --text: #fed7aa;
+            --text-secondary: #fdba74;
+            --accent: #fb923c;
+            --accent-hover: #f97316;
+            --border: #9a3412;
+            --badge-bg: rgba(255,255,255,0.1);
+            --skill-bg: #7c2d12;
+            --skill-border: #c2410c;
+            --achievement-bg: #7c2d12;
+            --achievement-border: #fb923c;
+            --section-shadow: 0 8px 24px rgba(0,0,0,0.4);
+            --contact-bg: #7c2d12;
+            --hero-gradient: linear-gradient(135deg, #c2410c 0%, #431407 100%);
+            --lang-card-bg: #7c2d12;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .theme-switcher {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 8px;
+            background: var(--bg-card);
+            padding: 8px;
+            border-radius: 50px;
+            box-shadow: var(--section-shadow);
+        }
+
+        .theme-btn {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--skill-bg);
+            color: var(--text);
+        }
+
+        .theme-btn:hover {
+            transform: scale(1.1);
+            border-color: var(--accent);
+        }
+
+        .theme-btn.active {
+            border-color: var(--accent);
+            background: var(--accent);
+            color: white;
+        }
+
+        @media (max-width: 600px) {
+            .theme-switcher {
+                gap: 5px;
+                padding: 6px;
+            }
+            .theme-btn {
+                width: 30px;
+                height: 30px;
+                font-size: 0.9rem;
+            }
+        }
+
+        .hero {
+            background: var(--hero-gradient);
+            border-radius: 2rem;
+            padding: 3rem 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2rem;
+            box-shadow: var(--section-shadow);
+            color: white;
+        }
+
+        .avatar {
+            width: 130px;
+            height: 130px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            font-weight: 500;
+            background: linear-gradient(135deg, var(--accent), #ec4899);
+            color: white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            flex-shrink: 0;
+        }
+
+        .hero-text h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.3rem;
+        }
+
+        .hero-text .title {
+            font-size: 1.3rem;
+            font-weight: 400;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 1rem;
+        }
+
+        .badge-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 0.8rem;
+        }
+
+        .badge {
+            background: var(--badge-bg);
+            backdrop-filter: blur(6px);
+            padding: 0.4rem 1rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: rgba(255,255,255,0.9);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .badge i {
+            margin-right: 0.3rem;
+            color: #facc15;
+        }
+
+        section {
+            background: var(--bg-card);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--section-shadow);
+            transition: all 0.3s ease;
+        }
+
+        section:hover {
+            transform: translateY(-3px);
+        }
+
+        h2 {
+            font-size: 1.7rem;
+            margin-bottom: 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0.6rem;
+            color: var(--accent);
+        }
+
+        h2 i {
+            color: var(--accent);
+            font-size: 1.8rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+            margin-top: 0.8rem;
+        }
+
+        .achievement-card {
+            background: var(--achievement-bg);
+            border-radius: 1.2rem;
+            padding: 1.5rem;
+            border-left: 6px solid var(--achievement-border);
+            transition: all 0.2s;
+        }
+
+        .achievement-card:hover {
+            transform: translateX(5px);
+            border-left-color: var(--accent-hover);
+        }
+
+        .achievement-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .achievement-card .desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .achievement-card .year {
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .languages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .language-card {
+            background: var(--lang-card-bg);
+            border: 2px solid var(--border);
+            border-radius: 1rem;
+            padding: 1.2rem 0.8rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .language-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .language-card i,
+        .language-card .devicon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            display: block;
+            transition: all 0.3s ease;
+        }
+
+        .language-card:hover i,
+        .language-card:hover .devicon {
+            transform: scale(1.2);
+        }
+
+        .language-card .lang-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+
+        .language-card .lang-level {
+            font-size: 0.75rem;
+            color: var(--accent);
+            margin-top: 0.3rem;
+        }
+
+        .language-card.javascript:hover { border-color: #f7df1e; }
+        .language-card.python:hover { border-color: #3776ab; }
+        .language-card.java:hover { border-color: #007396; }
+        .language-card.cpp:hover { border-color: #00599c; }
+        .language-card.csharp:hover { border-color: #239120; }
+        .language-card.php:hover { border-color: #777bb4; }
+        .language-card.sql:hover { border-color: #f29111; }
+        .language-card.html:hover { border-color: #e34f26; }
+        .language-card.swift:hover { border-color: #f05138; }
+        .language-card.rust:hover { border-color: #dea584; }
+        .language-card.ruby:hover { border-color: #cc342d; }
+        .language-card.kotlin:hover { border-color: #7f52ff; }
+        .language-card.c:hover { border-color: #a8b9cc; }
+
+        .skills-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.9rem;
+            align-items: center;
+        }
+
+        .skill-item {
+            background: var(--skill-bg);
+            border: 1px solid var(--skill-border);
+            border-radius: 3rem;
+            padding: 0.6rem 1.3rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+            color: var(--text);
+        }
+
+        .skill-item i {
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+
+        .skill-item:hover {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .skill-item:hover i {
+            color: white;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 0.8rem;
+        }
+
+        .contact-links .contact-card {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: var(--contact-bg);
+            padding: 0.8rem 1.6rem;
+            border-radius: 2.5rem;
+            transition: all 0.3s ease;
+            border: 2px solid var(--border);
+            flex: 1 1 auto;
+            min-width: 200px;
+        }
+
+        .contact-links .contact-card i {
+            font-size: 1.3rem;
+            color: var(--accent);
+            width: 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .contact-links .contact-card:hover {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(56, 189, 248, 0.2);
+        }
+
+        .contact-links .contact-card:hover i {
+            color: white;
+        }
+
+        .contact-links .contact-card:nth-child(1):hover {
+            background: #ea4335;
+            border-color: #ea4335;
+        }
+
+        .contact-links .contact-card:nth-child(2):hover {
+            background: #0068ff;
+            border-color: #0068ff;
+        }
+
+        .contact-links .contact-card:nth-child(3):hover {
+            background: #1877f2;
+            border-color: #1877f2;
+        }
+
+        @media (max-width: 600px) {
+            .contact-links .contact-card {
+                min-width: 100%;
+                justify-content: center;
+                padding: 0.7rem 1.2rem;
+            }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-text h1 {
+                font-size: 2.2rem;
+            }
+            .languages-grid {
+                grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+                gap: 0.8rem;
+            }
+            .language-card {
+                padding: 1rem 0.5rem;
+            }
+            .language-card i,
+            .language-card .devicon {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Theme Switcher -->
+    <div class="theme-switcher">
+        <button class="theme-btn active" data-theme="dark" title="Theme Tối"><i class="fas fa-moon"></i></button>
+        <button class="theme-btn" data-theme="light" title="Theme Sáng"><i class="fas fa-sun"></i></button>
+        <button class="theme-btn" data-theme="green" title="Theme Xanh Lá"><i class="fas fa-leaf"></i></button>
+        <button class="theme-btn" data-theme="purple" title="Theme Tím"><i class="fas fa-star"></i></button>
+        <button class="theme-btn" data-theme="orange" title="Theme Cam"><i class="fas fa-fire"></i></button>
+    </div>
+
+    <div class="container">
+        
+        <!-- HERO / PROFILE -->
+        <div class="hero">
+            <div class="avatar">NVA</div>
+            <div class="hero-text">
+                <h1>Nguyen Viet Anh</h1>
+                <div class="title">Senior Full-stack Developer & Semiconductor Software Enthusiast</div>
+                <div class="badge-list">
+                    <span class="badge"><i class="fas fa-map-pin"></i> Ho Chi Minh, Vietnam</span>
+                    <span class="badge"><i class="fas fa-briefcase"></i> 4+ years exp</span>
+                    <span class="badge"><i class="fas fa-graduation-cap"></i>Dao Son Tay High School</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ACHIEVEMENTS / THÀNH TÍCH -->
+        <section>
+            <h2><i class="fas fa-trophy"></i> Thành tích nổi bật</h2>
+            <div class="grid-2">
+                <div class="achievement-card">
+                    <div class="year"><i class="far fa-calendar-alt"></i> 2022</div>
+                    <h3>🥇 Top 3 The Competition Anti-Fraud Entertainment Technology</h3>
+                    <div class="desc">Phát triển hệ thống phân tích , phòng chống gian lận trong lĩnh vực giải trí.</div>
+                </div>
+                <div class="achievement-card">
+                    <div class="year"><i class="far fa-calendar-alt"></i> 2023</div>
+                    <h3>📈 Pioneering developer for teen-coding movement</h3>
+                    <div class="desc">Đóng góp vào việc phát triển các chương trình học lập trình cho thiếu niên.</div>
+                </div>
+                <div class="achievement-card">
+                    <div class="year"><i class="far fa-calendar-alt"></i> 2024</div>
+                    <h3>🏆 The award for the best individual freelancer</h3>
+                    <div class="desc">Được vinh danh là freelancer tốt nhất trên nền tảng TaphoaMmo trong quý 3.</div>
+                </div>
+                <div class="achievement-card">
+                    <div class="year"><i class="far fa-calendar-alt"></i> 2025</div>
+                    <h3>🚀 Developed and publicly released a open API source on GitHub</h3>
+                    <div class="desc">phát triển và công khai mã nguồn API mở trên GitHub , nhận được hơn 1,750 stars.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROGRAMMING LANGUAGES -->
+        <section>
+            <h2><i class="fas fa-code"></i> Ngôn ngữ lập trình</h2>
+            <div class="languages-grid">
+                <div class="language-card javascript">
+                    <i class="devicon-javascript-plain colored"></i>
+                    <div class="lang-name">JavaScript</div>
+                    <div class="lang-level">Advanced</div>
+                </div>
+                <div class="language-card cpp">
+                    <i class="devicon-cplusplus-plain colored"></i>
+                    <div class="lang-name">C++</div>
+                    <div class="lang-level">Intermediate</div>
+                </div>
+                <div class="language-card c">
+                    <i class="devicon-c-plain colored"></i>
+                    <div class="lang-name">C</div>
+                    <div class="lang-level">Advanced</div>
+                </div>
+                <div class="language-card csharp">
+                    <i class="devicon-csharp-plain colored"></i>
+                    <div class="lang-name">C#</div>
+                    <div class="lang-level">Intermediate</div>
+                </div>
+                <div class="language-card php">
+                    <i class="devicon-php-plain colored"></i>
+                    <div class="lang-name">PHP</div>
+                    <div class="lang-level">Advanced</div>
+                </div>
+                <div class="language-card sql">
+                    <i class="devicon-azuresqldatabase-plain colored"></i>
+                    <div class="lang-name">SQL</div>
+                    <div class="lang-level">Advanced</div>
+                </div>
+                <div class="language-card html">
+                    <i class="devicon-html5-plain colored"></i>
+                    <div class="lang-name">HTML/CSS/JS</div>
+                    <div class="lang-level">Expert</div>
+                </div>
+                <div class="language-card python">
+                    <i class="devicon-python-plain colored"></i>
+                    <div class="lang-name">Python</div>
+                    <div class="lang-level">Advanced</div>
+                </div>
+                <div class="language-card swift">
+                    <i class="devicon-swift-plain colored"></i>
+                    <div class="lang-name">Swift</div>
+                    <div class="lang-level">Intermediate</div>
+                </div>
+                <div class="language-card rust">
+                    <i class="devicon-rust-plain colored"></i>
+                    <div class="lang-name">Rust</div>
+                    <div class="lang-level">Expert</div>
+                </div>
+                <div class="language-card ruby">
+                    <i class="devicon-ruby-plain colored"></i>
+                    <div class="lang-name">Ruby</div>
+                    <div class="lang-level">Learning</div>
+                </div>
+                <div class="language-card kotlin">
+                    <i class="devicon-kotlin-plain colored"></i>
+                    <div class="lang-name">Kotlin</div>
+                    <div class="lang-level">Expert</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TECH STACK -->
+        <section>
+            <h2><i class="fas fa-tools"></i> Công nghệ & Công cụ</h2>
+            <div>
+                <h3 style="font-size: 1.2rem; margin-bottom: 1rem; color: var(--text-secondary);">⚙️ Kỹ năng & Công cụ</h3>
+                <div class="skills-cloud">
+                    <span class="skill-item"><i class="fab fa-react"></i> React/Next.js</span>
+                    <span class="skill-item"><i class="fab fa-node-js"></i> Node.js</span>
+                    <span class="skill-item"><i class="fas fa-cloud"></i> AWS (Lambda, ECS)</span>
+                    <span class="skill-item"><i class="fas fa-server"></i> Docker/K8s</span>
+                    <span class="skill-item"><i class="fas fa-database"></i> PostgreSQL</span>
+                    <span class="skill-item"><i class="fab fa-git-alt"></i> Git/GitHub Actions</span>
+                    <span class="skill-item"><i class="fas fa-fire"></i> Firebase</span>
+                    <span class="skill-item"><i class="fas fa-brain"></i> TensorFlow</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section>
+            <h2><i class="fas fa-building"></i> Kinh nghiệm làm việc</h2>
+            <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                <div>
+                    <div style="display: flex; justify-content: space-between; flex-wrap: wrap;">
+                        <strong style="font-size: 1.2rem;">Senior Software Engineer</strong>
+                        <span style="color: var(--accent); font-weight: 600;">2024 - Hiện tại</span>
+                    </div>
+                    <p style="color: var(--text-secondary);">VCT • Đào tạo và phát triển các dự án phần mềm , ứng dụng , web cùng các trang MMO chính thống</p>
+                </div>
+                <div>
+                    <div style="display: flex; justify-content: space-between; flex-wrap: wrap;">
+                        <strong style="font-size: 1.2rem;">Full-stack Developer</strong>
+                        <span style="color: var(--accent); font-weight: 600;">2022 - 2024</span>
+                    </div>
+                <p style="color: var(--text-secondary);">DCT • Phát triển các dự án ứng dụng di động và chứng chỉ phần mềm cho ios và android.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section>
+            <h2><i class="fas fa-paper-plane"></i> Liên hệ</h2>
+            <div class="contact-links">
+                <a href="mailto:nguyenbomayla@gmail.com" class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <span>nguyenbomayla@gmail.com</span>
+                </a>
+                <a href="https://zalo.me/0907602726" class="contact-card" target="_blank">
+                    <i class="fas fa-comment-dots"></i>
+                    <span>Centifer</span>
+                </a>
+                <a href="https://www.facebook.com/iwcentiferwp/" class="contact-card" target="_blank">
+                    <i class="fab fa-facebook"></i>
+                    <span>Nguyễn Vanh (Phơ)</span>
+                </a>
+            </div>
+        </section>
+
+        <footer>
+            © 2025 Nguyen Viet Anh – Phát triển từ niềm đam mê với công nghệ 
+        </footer>
+    </div>
+
+    <script>
+        // Theme Switcher
+        const themeBtns = document.querySelectorAll('.theme-btn');
+        const body = document.body;
+        body.setAttribute('data-theme', 'dark');
+
+        themeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const theme = btn.getAttribute('data-theme');
+                body.setAttribute('data-theme', theme);
+                themeBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                localStorage.setItem('selectedTheme', theme);
+            });
+        });
+
+        const savedTheme = localStorage.getItem('selectedTheme');
+        if (savedTheme) {
+            body.setAttribute('data-theme', savedTheme);
+            themeBtns.forEach(btn => {
+                if (btn.getAttribute('data-theme') === savedTheme) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
+
+        // Click animation cho language cards
+        document.querySelectorAll('.language-card').forEach(card => {
+            card.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+            });
+        });
+    </script>
+</body>
+</html>
